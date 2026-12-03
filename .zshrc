@@ -13,29 +13,20 @@ export GOPATH="$HOME/go"
 
 export MANPAGER='nvim +Man!'
 
-eval "$(/opt/homebrew/bin/brew shellenv)"
-
-export BUN_INSTALL="$HOME/.bun"
+export SSH_AUTH_SOCK="$HOME/.bitwarden-ssh-agent.sock"
 
 # add my own executables to $PATH
 path=(
   "$HOME/.local/bin"
   "$DOTFILES/bin"
   "$GOPATH/bin"
-  "$BUN_INSTALL/bin"
+  "/opt/homebrew/bin"
   "/opt/homebrew/opt/coreutils/libexec/gnubin"
-  "/opt/homebrew/opt/libpq/bin"
   $path
 )
 
-for dir in "$XDG_CONFIG_HOME"/nvm/versions/node/*/bin(N); do PATH="$dir:$PATH"; done
-
-if command -v uv >/dev/null; then
-  for dir in $(uv python dir)/*/bin(N); do PATH="$dir:$PATH"; done
-fi
-
 fpath=(
-  "$(brew --prefix)/share/zsh/site-functions"
+  "/opt/homebrew/share/zsh/site-functions"
   $fpath
 )
 
@@ -110,25 +101,6 @@ _fzf_compgen_dir() {
   eval "fd $1 --type directory $FD_OPTIONS"
 }
 
-# (EXPERIMENTAL) Advanced customization of fzf options via _fzf_comprun function
-# - The first argument to the function is the name of the command.
-# - You should make sure to pass the rest of the arguments to fzf.
-_fzf_comprun() {
-  local command=$1
-  shift
-
-  case "$command" in
-    export|unset)       fzf "$@" --preview "eval 'echo \$'{}" ;;
-    unalias)            fzf "$@" --preview 'echo $(alias {})' ;;
-    ssh)                fzf "$@" --preview 'nslookup {}' ;;
-    cd)                 fzf "$@" --preview "tree -C {}" ;;
-    nvim|vim)           fzf "$@" --preview "bat --style=numbers --color=always {}" ;;
-    *)                  fzf "$@" ;;
-  esac
-}
-
-
-alias activate="source .venv/bin/activate"
 
 eval $(dircolors $DOTFILES/LS_COLORS)
 alias ls="ls --color=auto -Fh"
@@ -198,8 +170,12 @@ if test $(command -v fzf); then
   source <(fzf --zsh)
 fi
 
-source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+if [[ -r /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
+  source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+fi
+if [[ -r /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
+  source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+fi
 
 # vi-mode
 bindkey -v
@@ -245,36 +221,7 @@ bindkey -s '^v' "fzf --bind 'enter:become(nvim {})' $FZF_CTRL_T_OPTS\n"
 bindkey -s '^f' 'tmux-sessionizer\n'
 bindkey -s '^[t' 'tmux a\n'
 
-export NVM_DIR="$XDG_CONFIG_HOME/nvm"
-if [[ -d "$NVM_DIR" ]]; then
-  __lazy_nvm() {
-    unset -f nvm node npm
-    [ -s "$NVM_DIR/nvm.sh" ] && source "$NVM_DIR/nvm.sh"
-    [ -s "$NVM_DIR/bash_completion" ] && source "$NVM_DIR/bash_completion"
-  }
-
-  nvm() {
-    __lazy_nvm
-    nvm "$@"
-  }
-
-  node() {
-    __lazy_nvm
-    node "$@"
-  }
-
-  npm() {
-    __lazy_nvm
-    npm "$@"
-  }
-fi
-
-if test $(command -v mise); then
-  eval "$(mise activate zsh)"
-fi
+eval "$(mise activate zsh)"
 
 autoload -Uz zmv
-
-# bun completions
-[ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"
 
