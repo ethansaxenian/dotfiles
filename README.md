@@ -1,9 +1,14 @@
+Install mise, then let the repository bootstrap the machine:
+
+```sh
+curl https://mise.run | sh
+export PATH="$HOME/.local/bin:$PATH"
+mise bootstrap --from https://github.com/ethansaxenian/dotfiles.git
 ```
+
+To work from a local checkout instead:
+
+```sh
 git clone https://github.com/ethansaxenian/dotfiles.git ~/.dotfiles
-~/.dotfiles/setup.sh
-```
-or without git:
-```
-mkdir ~/.dotfiles; cd ~/.dotfiles; curl -#L https://github.com/ethansaxenian/dotfiles/tarball/main | tar -xzv --strip-components 1
-~/.dotfiles/setup.sh
+mise -C ~/.dotfiles bootstrap
 ```

@@ -1,0 +1,96 @@
+[bootstrap.mise_shell_activate]
+zprofile = "shims"
+
+[bootstrap.macos]
+command_line_tools = true
+
+[bootstrap.packages]
+"brew:bat" = "latest"
+"brew:bitwarden-cli" = "latest"
+"brew:coreutils" = "latest"
+"brew:fd" = "latest"
+"brew:fzf" = "latest"
+"brew:git" = "latest"
+"brew:jq" = "latest"
+"brew:neovim" = "latest"
+"brew:netcat" = "latest"
+"brew:nmap" = "latest"
+"brew:ripgrep" = "latest"
+"brew:telnet" = "latest"
+"brew:tmux" = "latest"
+"brew:vim" = "latest"
+"brew:zsh" = "latest"
+"brew:zsh-autosuggestions" = "latest"
+"brew:zsh-syntax-highlighting" = "latest"
+
+"brew:basedpyright" = "latest"
+"brew:bash-language-server" = "latest"
+"brew:docker-compose-langserver" = "latest"
+"brew:dockerfile-language-server" = "latest"
+"brew:golangci-lint-langserver" = "latest"
+"brew:gopls" = "latest"
+"brew:lua-language-server" = "latest"
+"brew:tailwindcss-language-server" = "latest"
+"brew:tinymist" = "latest"
+"brew:tombi" = "latest"
+"brew:tree-sitter-cli" = "latest"
+"brew:typescript-language-server" = "latest"
+"brew:vscode-langservers-extracted" = "latest"
+
+"brew-cask:brave-browser" = { os = "macos" }
+"brew-cask:bitwarden" = { os = "macos" }
+"brew-cask:docker" = { os = "macos" }
+"brew-cask:ghostty" = { os = "macos" }
+"brew-cask:fuse-t" = { os = "macos" }
+"brew-cask:proton-drive" = { os = "macos" }
+"brew-cask:postico" = { os = "macos" }
+"brew-cask:raycast" = { os = "macos" }
+"brew-cask:spotify" = { os = "macos" }
+"brew-cask:tailscale" = { os = "macos" }
+"brew-cask:utm" = { os = "macos" }
+"brew-cask:veracrypt-fuse-t" = { os = "macos" }
+
+[bootstrap.settings.macos.dock]
+autohide = true
+orientation = "left"
+show_recents = false
+
+[bootstrap.settings.macos.finder]
+sort_folders_first = true
+preferred_view_style = "column"
+
+[bootstrap.settings.macos.keyboard]
+automatic_capitalization = false
+automatic_spelling_correction = false
+
+[bootstrap.settings.macos.trackpad]
+tap_to_click = true
+three_finger_drag = false
+
+[bootstrap.settings.macos.defaults."com.apple.dock"]
+tilesize = 16.0
+
+[bootstrap.settings.macos.defaults.NSGlobalDomain]
+KeyRepeat = 2.0
+InitialKeyRepeat = 15.0
+
+[tools]
+go = "latest"
+python = "latest"
+lua = "latest"
+shellcheck = "latest"
+stylua = "latest"
+typst = "latest"
+typstyle = "latest"
+uv = "latest"
+
+[dotfiles]
+"~/.zshenv/local-bin" = { line = 'export PATH="$HOME/.local/bin:$PATH"' }
+"~/.zshrc" = { source = ".zshrc" }
+"~/.gitconfig" = { source = ".gitconfig" }
+"~/.gitignore" = { source = ".gitignore" }
+"~/.tmux.conf" = { source = ".tmux.conf" }
+"~/.config/nvim" = { source = "nvim" }
+"~/.config/bat" = { source = ".config/bat" }
+"~/.config/fd" = { source = ".config/fd" }
+"~/.config/ghostty" = { source = ".config/ghostty" }
