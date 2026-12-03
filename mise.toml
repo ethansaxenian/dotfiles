@@ -75,22 +75,13 @@ tilesize = 16.0
 KeyRepeat = 2.0
 InitialKeyRepeat = 15.0
 
-[tools]
-go = "latest"
-python = "latest"
-lua = "latest"
-shellcheck = "latest"
-stylua = "latest"
-typst = "latest"
-typstyle = "latest"
-uv = "latest"
-
 [dotfiles]
 "~/.zshenv/local-bin" = { line = 'export PATH="$HOME/.local/bin:$PATH"' }
 "~/.zshrc" = { source = ".zshrc" }
 "~/.gitconfig" = { source = ".gitconfig" }
 "~/.gitignore" = { source = ".gitignore" }
 "~/.tmux.conf" = { source = ".tmux.conf" }
+"~/.config/mise" = { source = ".config/mise" }
 "~/.config/nvim" = { source = "nvim" }
 "~/.config/bat" = { source = ".config/bat" }
 "~/.config/fd" = { source = ".config/fd" }

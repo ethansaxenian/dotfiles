@@ -1,0 +1,9 @@
+[tools]
+go = "latest"
+python = "latest"
+lua = "latest"
+shellcheck = "latest"
+stylua = "latest"
+typst = "latest"
+typstyle = "latest"
+uv = "latest"
