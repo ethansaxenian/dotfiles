@@ -16,8 +16,6 @@ export MANPAGER='nvim +Man!'
 
 export SSH_AUTH_SOCK="$HOME/.bitwarden-ssh-agent.sock"
 
-export SSH_AUTH_SOCK=/Users/$USER/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock
-
 # add my own executables to $PATH
 path=(
   "$HOME/.local/bin"

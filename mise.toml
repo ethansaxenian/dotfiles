@@ -15,6 +15,7 @@ command_line_tools = true
 "brew:neovim" = "latest"
 "brew:netcat" = "latest"
 "brew:nmap" = "latest"
+"brew:pam-reattach" = "1.3"
 "brew:ripgrep" = "latest"
 "brew:telnet" = "latest"
 "brew:tmux" = "latest"
@@ -39,14 +40,14 @@ command_line_tools = true
 
 "brew-cask:brave-browser" = { os = "macos" }
 "brew-cask:bitwarden" = { os = "macos" }
-"brew-cask:docker" = { os = "macos" }
+"brew-cask:docker-desktop" = { os = "macos" }
 "brew-cask:ghostty" = { os = "macos" }
 "brew-cask:fuse-t" = { os = "macos" }
 "brew-cask:proton-drive" = { os = "macos" }
 "brew-cask:postico" = { os = "macos" }
 "brew-cask:raycast" = { os = "macos" }
 "brew-cask:spotify" = { os = "macos" }
-"brew-cask:tailscale" = { os = "macos" }
+"brew-cask:tailscale-app" = { os = "macos" }
 "brew-cask:utm" = { os = "macos" }
 "brew-cask:veracrypt-fuse-t" = { os = "macos" }
 
