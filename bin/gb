@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-GIT_BRANCHES="git branch -vv --sort=-HEAD | set 's/^+/ /g'"
+GIT_BRANCHES="git branch -vv --sort=-HEAD | sed 's/^+/ /g'"
 
 if [ "$#" -eq 0 ]; then
   chosen_branch=$(

@@ -6,6 +6,7 @@ export XDG_DATA_HOME="$HOME/.local/share"
 export XDG_STATE_HOME="$HOME/.local/state"
 export XDG_BIN_HOME="$HOME/.local/bin"
 
+
 export EDITOR="nvim"
 export VISUAL="nvim"
 
@@ -16,6 +17,8 @@ export MANPAGER='nvim +Man!'
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
 export BUN_INSTALL="$HOME/.bun"
+
+export SSH_AUTH_SOCK=/Users/$USER/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock
 
 # add my own executables to $PATH
 path=(

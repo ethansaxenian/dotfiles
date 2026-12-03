@@ -47,6 +47,6 @@ cask 'postico'
 cask 'raycast'
 cask 'tailscale-app'
 cask 'utm'
-cask 'veracrypt'
+cask 'veracrypt-fuse-t'
 
 mas 'Bitwarden', id: 1352778147
